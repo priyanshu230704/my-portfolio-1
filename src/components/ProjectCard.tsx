@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Check, ArrowUpRight } from 'lucide-react';
 import { ProjectStoreLinks } from './store/ProjectStoreLinks';
+import { ProjectDetails } from './ProjectDetails';
 import { getStoreKind } from '@/lib/storeUrls';
 import extStyles from './store/StoreHoverCard.module.css';
 import styles from './ProjectCard.module.css';
@@ -21,6 +22,9 @@ interface ProjectProps {
   description: string;
   image?: string;
   tags: string[];
+  summary?: string;
+  highlights?: string[];
+  metric?: string;
   liveLink?: string;
   playStoreLink?: string;
   appStoreLink?: string;
@@ -34,6 +38,9 @@ const ProjectCard = ({
   title,
   description,
   tags,
+  summary,
+  highlights,
+  metric,
   liveLink,
   playStoreLink,
   appStoreLink,
@@ -43,6 +50,7 @@ const ProjectCard = ({
   previewImages,
 }: ProjectProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const mounted = useHydrated();
 
@@ -63,14 +71,14 @@ const ProjectCard = ({
 
   const currentPreview = previewImages ? previewImages[activeImageIndex] : null;
 
-  // "DiscountBuddy (Client Project)" -> name + badge
-  const badgeMatch = title.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
-  const name = badgeMatch ? badgeMatch[1] : title;
-  const badge = badgeMatch ? badgeMatch[2] : null;
+  // "DiscountBuddy (Client Project)" -> "DiscountBuddy"
+  const name = title.replace(/\s*\([^)]+\)\s*$/, '');
 
-  const maxFeatures = compact ? 3 : 5;
-  const maxTags = compact ? 5 : 8;
-  const shownFeatures = features?.slice(0, maxFeatures);
+  // The card is a summary written to fit — nothing is truncated with "…".
+  // Everything else (full description, all bullets, all tags) lives in the details view.
+  const cardText = summary ?? description;
+  const shownFeatures = highlights ?? features?.slice(0, 3);
+  const maxTags = compact ? 4 : 5;
   const shownTags = tags.slice(0, maxTags);
   const hiddenTags = tags.length - shownTags.length;
   const playUrl =
@@ -82,9 +90,7 @@ const ProjectCard = ({
   const webUrl =
     liveLink && !getStoreKind(liveLink) ? liveLink : undefined;
   const hasStoreLinks = Boolean(playUrl || appleUrl);
-  const hasActions = Boolean(
-    previewImages?.length || webUrl || githubLink || hasStoreLinks,
-  );
+
 
   return (
     <>
@@ -93,9 +99,9 @@ const ProjectCard = ({
         className={`${styles.card} ${compact ? styles.compact : ''}`}
       >
         <div className={styles.body}>
-          {badge && <span className={styles.badge}>{badge}</span>}
           <h3 className={styles.title}>{name}</h3>
-          <p className={styles.description}>{description}</p>
+          {metric && <span className={styles.metric}>{metric}</span>}
+          <p className={styles.description}>{cardText}</p>
 
           {shownFeatures && shownFeatures.length > 0 && (
             <ul className={styles.features}>
@@ -112,56 +118,90 @@ const ProjectCard = ({
             {shownTags.map((tag, index) => (
               <span key={index} className={styles.tag}>{tag}</span>
             ))}
-            {hiddenTags > 0 && <span className={styles.tagMore}>+{hiddenTags}</span>}
+            {hiddenTags > 0 && (
+              <button
+                type="button"
+                className={styles.tagMore}
+                onClick={() => setDetailsOpen(true)}
+                aria-label={`Show all ${tags.length} technologies`}
+              >
+                +{hiddenTags}
+              </button>
+            )}
           </div>
         </div>
 
-        {hasActions && (
-          <div className={styles.footer}>
-            <div className={styles.footerLinks}>
-              {previewImages && previewImages.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(true)}
-                  className={`${extStyles.ext} ${styles.footerLink} ${styles.footerExtBtn}`}
-                >
-                  preview
-                  <ArrowUpRight className={extStyles.extIcon} aria-hidden />
-                </button>
-              )}
-              {webUrl && (
-                <a
-                  href={webUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${extStyles.ext} ${styles.footerLink}`}
-                >
-                  live demo
-                  <ArrowUpRight className={extStyles.extIcon} aria-hidden />
-                </a>
-              )}
-              {githubLink && (
-                <a
-                  href={githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${extStyles.ext} ${styles.footerLink}`}
-                >
-                  github
-                  <ArrowUpRight className={extStyles.extIcon} aria-hidden />
-                </a>
-              )}
-            </div>
-            {hasStoreLinks && (
-              <ProjectStoreLinks
-                appName={name}
-                playStore={playUrl}
-                appStore={appleUrl}
-              />
+        <div className={styles.footer}>
+          <div className={styles.footerLinks}>
+            <button
+              type="button"
+              onClick={() => setDetailsOpen(true)}
+              className={styles.detailsBtn}
+            >
+              View details
+            </button>
+            {previewImages && previewImages.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className={`${extStyles.ext} ${styles.footerLink} ${styles.footerExtBtn}`}
+              >
+                preview
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
+              </button>
+            )}
+            {webUrl && (
+              <a
+                href={webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${extStyles.ext} ${styles.footerLink}`}
+              >
+                live demo
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
+              </a>
+            )}
+            {githubLink && (
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${extStyles.ext} ${styles.footerLink}`}
+              >
+                github
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
+              </a>
             )}
           </div>
-        )}
+          {hasStoreLinks && (
+            <ProjectStoreLinks
+              appName={name}
+              playStore={playUrl}
+              appStore={appleUrl}
+            />
+          )}
+        </div>
       </motion.article>
+
+      <ProjectDetails
+        open={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+        name={name}
+        metric={metric}
+        description={description}
+        features={features}
+        tags={tags}
+        playUrl={playUrl}
+        appleUrl={appleUrl}
+        webUrl={webUrl}
+        githubLink={githubLink}
+        hasScreenshots={Boolean(previewImages?.length)}
+        onOpenScreenshots={() => {
+          setDetailsOpen(false);
+          setActiveImageIndex(0);
+          setIsModalOpen(true);
+        }}
+      />
 
       {/* Clean Fullscreen Portal Lightbox */}
       {mounted && createPortal(

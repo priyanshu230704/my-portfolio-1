@@ -18,7 +18,7 @@ const faqItems = [
   {
     question: 'Are you open to freelance, remote, and full-time roles?',
     answer:
-      'Yes. I take on freelance and contract work remotely, and I am open to full-time remote roles where I can own features end to end.',
+      'Yes. I take on remote contract work at 20–40 hours a week, and I am open to full-time remote roles where I can own features end to end.',
   },
   {
     question: 'Do you work remotely?',
@@ -33,7 +33,7 @@ const faqItems = [
   {
     question: 'How quickly do you reply?',
     answer:
-      'I typically respond within 24 hours on weekdays. For active engagements we can agree on a communication cadence that fits your team.',
+      'Within 12 hours on weekdays. For active engagements we can agree on a communication cadence that fits your team.',
   },
   {
     question: 'How do we get started?',

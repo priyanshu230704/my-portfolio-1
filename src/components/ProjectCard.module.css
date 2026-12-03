@@ -7,32 +7,15 @@
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid var(--border);
-  background:
-    linear-gradient(180deg, rgba(37, 99, 235, 0.07), transparent 140px),
-    var(--card-bg);
+  background: var(--card-bg);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
   box-shadow: var(--card-shadow-rest, none);
-}
-
-/* thin gradient accent along the top edge */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--primary-light), var(--accent));
-  opacity: 0.55;
-  transition: opacity 0.3s ease;
 }
 
 @media (hover: hover) {
   .card:hover {
     border-color: color-mix(in srgb, var(--primary-light) 28%, var(--border));
     box-shadow: var(--card-shadow-hover);
-  }
-
-  .card:hover::before {
-    opacity: 0.9;
   }
 }
 
@@ -43,19 +26,7 @@
   padding: 28px 28px 20px;
 }
 
-.badge {
-  align-self: flex-start;
-  margin-bottom: 14px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.12);
-  border: 1px solid rgba(139, 92, 246, 0.25);
-}
+/* Light theme: #c4b5fd is unreadable on white — use a deep violet instead. */
 
 .title {
   margin-bottom: 10px;
@@ -70,10 +41,19 @@
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+
+/* Headline number, e.g. "40K+ downloads". */
+.metric {
+  align-self: flex-start;
+  margin: -2px 0 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--badge-text);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
 }
 
 .features {
@@ -92,13 +72,6 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-body);
-}
-
-.features li span {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .featureIcon {
@@ -129,6 +102,32 @@
   color: var(--muted);
   background: transparent;
   border-style: dashed;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tagMore:hover {
+  color: var(--heading);
+  border-color: var(--primary);
+}
+
+/* Primary card action — opens the full details view. */
+.detailsBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.detailsBtn:hover {
+  border-color: var(--primary);
+  background: var(--surface-subtle);
 }
 
 .footer {
@@ -205,7 +204,6 @@
   font-size: 0.82rem;
 }
 
-
 /* Carousel / home layout */
 .compact .body {
   padding: 22px 22px 16px;
@@ -244,7 +242,7 @@
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(4, 6, 12, 0.94);
+  background: var(--lightbox-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   display: flex;
@@ -276,7 +274,7 @@
 .lightboxImage {
   object-fit: contain;
   border-radius: 16px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(37, 99, 235, 0.25);
+  box-shadow: var(--lightbox-image-shadow);
 }
 
 .lightboxCloseBtn {
@@ -284,9 +282,9 @@
   top: 24px;
   right: 24px;
   z-index: 100000;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  background: var(--lightbox-control-bg);
+  border: 1px solid var(--lightbox-control-border);
+  color: var(--lightbox-control-fg);
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -301,6 +299,7 @@
 .lightboxCloseBtn:hover {
   background: rgba(239, 68, 68, 0.85);
   border-color: rgba(239, 68, 68, 1);
+  color: #ffffff;
   transform: scale(1.1);
 }
 
@@ -309,9 +308,9 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 100000;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  background: var(--lightbox-control-bg);
+  border: 1px solid var(--lightbox-control-border);
+  color: var(--lightbox-control-fg);
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -326,6 +325,7 @@
 .lightboxNavBtn:hover {
   background: rgba(37, 99, 235, 0.95);
   border-color: rgba(37, 99, 235, 1);
+  color: #ffffff;
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -344,18 +344,18 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--lightbox-control-bg);
+  border: 1px solid var(--lightbox-control-border);
   padding: 10px 24px;
   border-radius: 100px;
   backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--lightbox-bar-shadow);
 }
 
 .lightboxTitle {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--lightbox-control-fg);
 }
 
 .lightboxDots {
@@ -368,7 +368,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--lightbox-dot);
   border: none;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -376,7 +376,7 @@
 }
 
 .lightboxDotActive {
-  background: #3b82f6;
+  background: var(--primary);
   width: 22px;
   border-radius: 100px;
 }

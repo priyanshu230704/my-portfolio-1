@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { getSiteUrl } from './site';
 
 export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_ALT = 'Priyanshu Chavda — Full Stack Developer';
+export const OG_ALT = 'Priyanshu Chavda — Software Engineer, Mobile & Web';
 
 /** Share-card image used for both OpenGraph and Twitter/X link previews. */
 export function renderOgImage() {
@@ -36,7 +36,7 @@ export function renderOgImage() {
             }}
           />
           <div style={{ fontSize: 26, color: '#a7f3d0' }}>
-            Open to freelance, remote &amp; full-time roles
+            Available for full-time &amp; contract roles
           </div>
         </div>
 
@@ -44,7 +44,7 @@ export function renderOgImage() {
           <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>
             Priyanshu Chavda
           </div>
-          <div style={{ fontSize: 40, color: '#3b82f6' }}>Full Stack Developer</div>
+          <div style={{ fontSize: 40, color: '#3b82f6' }}>Software Engineer — Mobile &amp; Web</div>
           <div style={{ fontSize: 30, color: '#94a3b8', maxWidth: 900, lineHeight: 1.4 }}>
             Flutter apps, Django APIs and React interfaces — shipped to the Play Store and App
             Store.

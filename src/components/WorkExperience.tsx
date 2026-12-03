@@ -153,60 +153,96 @@ function HomeExperienceList() {
   );
 }
 
+// Sidebar facts — all of these are stated elsewhere on the site.
+const glance: { label: string; value: string }[] = [
+  { label: 'Currently', value: 'Full Stack Developer at 16Arena Labs' },
+  { label: 'Experience', value: '2.5+ years' },
+  { label: 'Shipped', value: 'Store releases, payments & admin panels' },
+  { label: 'Core stack', value: 'Flutter, Django, React, AWS' },
+  { label: 'Open to', value: 'Full-time or 20–40 hrs/wk contract' },
+];
+
+function GlanceCard() {
+  return (
+    <aside className={styles.glance} aria-label="At a glance">
+      <p className={styles.glanceTitle}>At a glance</p>
+      <dl className={styles.glanceList}>
+        {glance.map((row) => (
+          <div key={row.label} className={styles.glanceRow}>
+            <dt>{row.label}</dt>
+            <dd>{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className={styles.glanceActions}>
+        <Link href="/#contact" className={styles.glanceBtnPrimary}>
+          Hire Me
+        </Link>
+        <Link href="/resume" className={styles.glanceBtnSecondary}>
+          Resume
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
 function FullWorkPage() {
   return (
-    <>
-      <header className={styles.pageHeader}>
-        <p className={styles.eyebrow}>priyansu / work</p>
-        <h1 className={styles.pageTitle}>work</h1>
-        <p className={styles.lead}>
-          Where I&apos;ve worked, what I built there, and what I picked up along the way.
-        </p>
-      </header>
+    <div className={styles.fullLayout}>
+      <div className={styles.fullMain}>
+        <header className={styles.pageHeader}>
+          <p className={styles.eyebrow}>priyansu / work</p>
+          <h1 className={styles.pageTitle}>Work</h1>
+          <p className={styles.lead}>
+            Where I&apos;ve worked, what I built there, and what I picked up along the way.
+          </p>
+        </header>
 
-      <ol className={styles.fullList}>
-        {workExperiences.map((exp, index) => (
-          <li key={`${exp.company}-${exp.startDate}`} className={styles.fullItem}>
-            <div className={styles.fullHead}>
-              <span className={styles.accNum}>{padIndex(index)}</span>
-              <div className={styles.fullHeadText}>
-                <div className={styles.companyRow}>
-                  <h2 className={styles.company}>{exp.company}</h2>
-                  <StatusBadge status={exp.status} />
+        <ol className={styles.fullList}>
+          {workExperiences.map((exp, index) => (
+            <li key={`${exp.company}-${exp.startDate}`} className={styles.fullItem}>
+              <div className={styles.fullHead}>
+                <span className={styles.accNum}>{padIndex(index)}</span>
+                <div className={styles.fullHeadText}>
+                  <div className={styles.companyRow}>
+                    <h2 className={styles.company}>{exp.company}</h2>
+                    <StatusBadge status={exp.status} />
+                  </div>
+                  <p className={styles.roleTitle}>{exp.role}</p>
+                  <p className={styles.metaInline}>
+                    {exp.location && `${exp.location} · `}
+                    {formatRangeShort(exp.startDate, exp.endDate)}
+                  </p>
                 </div>
-                <p className={styles.roleTitle}>{exp.role}</p>
-                <p className={styles.metaInline}>
-                  {exp.location && `${exp.location} · `}
-                  {formatRangeShort(exp.startDate, exp.endDate)}
-                </p>
               </div>
-            </div>
-            <RoleContent exp={exp} variant="full" />
-          </li>
-        ))}
-      </ol>
+              <RoleContent exp={exp} variant="full" />
+            </li>
+          ))}
+        </ol>
 
-      <p className={styles.allWork}>
-        That&apos;s the work so far.{' '}
-        <Link href="/projects" className={styles.allWorkLink}>
-          See projects →
-        </Link>
-      </p>
+        <p className={styles.allWork}>
+          That&apos;s the work so far.{' '}
+          <Link href="/projects" className={styles.allWorkLink}>
+            See projects →
+          </Link>
+        </p>
 
-      <p className={styles.outro}>
-        Questions?{' '}
-        <Link href="/#contact" className={styles.inlineLink}>
-          Say hi
-        </Link>
-        .
-      </p>
-    </>
+        <p className={styles.outro}>
+          Questions?{' '}
+          <Link href="/#contact" className={styles.inlineLink}>
+            Say hi
+          </Link>
+          .
+        </p>
+      </div>
+      <GlanceCard />
+    </div>
   );
 }
 
 const WorkExperience = ({ variant = 'full' }: WorkExperienceProps) => {
   return (
-    <div className={styles.wrap}>
+    <div className={`${styles.wrap} ${variant === 'full' ? styles.wrapFull : ''}`}>
       {variant === 'home' ? <HomeExperienceList /> : <FullWorkPage />}
     </div>
   );

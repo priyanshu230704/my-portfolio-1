@@ -37,8 +37,9 @@ const About = () => {
           </h2>
           <div className={styles.overview}>
             <p className={styles.overviewText}>
-              I&apos;m a full-stack developer with more than 2.5 years shipping mobile
-              apps — plus Django backends and React UIs that stay usable after launch.
+              I&apos;m a software engineer focused on mobile &amp; web — full-stack, with
+              more than 2.5 years shipping Flutter apps, Django backends and React UIs that
+              stay usable after launch.
             </p>
           </div>
           <p className={styles.text}>

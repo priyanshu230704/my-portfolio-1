@@ -80,9 +80,15 @@
   transition: color 0.2s ease;
 }
 
-.navLink:hover,
-.navLinkActive {
+.navLink:hover {
   color: var(--heading);
+}
+
+/* Only the page you're on is highlighted. */
+.navLinkCurrent,
+.navLinkCurrent:hover {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .dropdownWrap {
@@ -90,7 +96,27 @@
 }
 
 .dropdownTrigger {
-  color: var(--primary-light);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.chevronBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-right: -4px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chevronBtn:hover,
+.chevronBtn[aria-expanded='true'] {
+  color: var(--heading);
 }
 
 .chevron {
@@ -244,12 +270,13 @@
     z-index: 1001;
     padding: 20px 24px 28px;
     transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2s, 1);
-    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  /* Shadow only while open — when closed it would bleed onto the page edge. */
   .mobileMenuOpen {
     transform: translateX(0);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, 0.45);
   }
 
   .mobileMenuHeader {
@@ -308,9 +335,9 @@
   .mobileGroupLabel {
     margin: 14px 0 4px;
     padding: 0 12px;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.7rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);

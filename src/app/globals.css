@@ -32,16 +32,22 @@
   --overlay-scrim: rgba(0, 0, 0, 0.75);
   --card-shadow-rest: none;
   --card-shadow-hover: 0 20px 40px -16px rgba(0, 0, 0, 0.55);
+  --lightbox-bg: rgba(4, 6, 12, 0.94);
+  --lightbox-control-bg: rgba(15, 23, 42, 0.85);
+  --lightbox-control-border: rgba(255, 255, 255, 0.18);
+  --lightbox-control-fg: #f8fafc;
+  --lightbox-dot: rgba(255, 255, 255, 0.3);
+  --lightbox-image-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(37, 99, 235, 0.25);
+  --lightbox-bar-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
   --section-padding: 2.5rem;
   --section-padding-y: var(--section-padding);
-  --page-max: 1200px;
-  --page-gutter: clamp(1.25rem, 2.5vw, 2rem);
+  --page-max: 1360px;
+  --page-gutter: clamp(1.25rem, 3.5vw, 3rem);
   --nav-height: 72px;
   --below-nav: 4.5rem;
   --page-top: calc(var(--nav-height) + var(--below-nav));
   --container-width: var(--page-max);
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-display: var(--font-instrument), Georgia, 'Times New Roman', serif;
   --font-heading: var(--font-sans);
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -79,6 +85,13 @@
   --card-shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.04);
   --card-shadow-hover: 0 14px 28px -10px rgba(15, 23, 42, 0.12),
     0 0 0 1px rgba(15, 23, 42, 0.06);
+  --lightbox-bg: rgba(248, 250, 252, 0.94);
+  --lightbox-control-bg: rgba(255, 255, 255, 0.92);
+  --lightbox-control-border: rgba(15, 23, 42, 0.12);
+  --lightbox-control-fg: #0f172a;
+  --lightbox-dot: rgba(15, 23, 42, 0.2);
+  --lightbox-image-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --lightbox-bar-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.18);
 }
 
 @media (max-width: 900px) {
@@ -105,6 +118,14 @@
   margin: 0;
 }
 
+/* Form controls don't inherit the page font by default (they fall back to Arial). */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 html,
 body {
   background: var(--background);
@@ -112,7 +133,8 @@ body {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes html/body scroll containers and breaks position: sticky. */
+  overflow-x: clip;
 }
 
 a {
@@ -134,14 +156,13 @@ body::before {
   z-index: -1;
 }
 
-/* Page heroes: serif italic (use .display-heading in components) */
+/* One heading voice site-wide: upright sans, heavier as headings get bigger. */
 h1 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.035em;
   color: var(--heading);
-  line-height: 1.12;
+  line-height: 1.08;
 }
 
 /* Section titles: sans bold */

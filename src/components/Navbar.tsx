@@ -93,16 +93,27 @@ const Navbar = () => {
             onMouseEnter={() => setHomeOpen(true)}
             onMouseLeave={() => setHomeOpen(false)}
           >
-            <button
-              type="button"
-              className={`${styles.navLink} ${styles.dropdownTrigger} ${homeOpen ? styles.navLinkActive : ''}`}
-              onClick={() => setHomeOpen((open) => !open)}
-              aria-expanded={homeOpen}
-              aria-haspopup="true"
-            >
-              Home
-              <ChevronDown size={16} className={`${styles.chevron} ${homeOpen ? styles.chevronOpen : ''}`} />
-            </button>
+            {/* "Home" navigates; the chevron (or hover) opens the section list. */}
+            <span className={styles.dropdownTrigger}>
+              <Link
+                href="/"
+                className={`${styles.navLink} ${pathname === '/' ? styles.navLinkCurrent : ''}`}
+                aria-current={pathname === '/' ? 'page' : undefined}
+                onClick={() => setHomeOpen(false)}
+              >
+                Home
+              </Link>
+              <button
+                type="button"
+                className={styles.chevronBtn}
+                onClick={() => setHomeOpen((open) => !open)}
+                aria-expanded={homeOpen}
+                aria-haspopup="true"
+                aria-label="Show home page sections"
+              >
+                <ChevronDown size={16} className={`${styles.chevron} ${homeOpen ? styles.chevronOpen : ''}`} />
+              </button>
+            </span>
             <ul className={`${styles.dropdown} ${homeOpen ? styles.dropdownOpen : ''}`}>
               {homeSections.map((item) => (
                 <li key={item.href}>
@@ -117,13 +128,20 @@ const Navbar = () => {
               ))}
             </ul>
           </li>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={styles.navLink}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const current = pathname === item.href;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`${styles.navLink} ${current ? styles.navLinkCurrent : ''}`}
+                  aria-current={current ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
           <li>
             <ThemeToggle />
           </li>

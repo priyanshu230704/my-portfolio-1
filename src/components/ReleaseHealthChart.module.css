@@ -13,11 +13,13 @@
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--muted);
-  text-transform: lowercase;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .summary {
@@ -98,7 +100,8 @@
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--text-body);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.55;
   white-space: nowrap;
@@ -120,7 +123,7 @@
 
 .note {
   margin: 8px 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.5;
   color: var(--muted);

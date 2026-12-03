@@ -1,6 +1,118 @@
 .wrap {
-  max-width: 680px;
+  max-width: 760px;
   margin: 0 auto;
+}
+
+/* Full work page: left-aligned with the page edge, line length still capped. */
+.wrapFull {
+  max-width: none;
+  margin: 0;
+}
+
+/* Timeline + sticky sidebar on wide screens; timeline only below 1024px. */
+.fullLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 320px;
+  justify-content: space-between;
+  gap: 48px;
+  align-items: start;
+}
+
+.fullMain {
+  min-width: 0;
+}
+
+.glance {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+  margin-top: 0.5rem;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-rest);
+}
+
+.glanceTitle {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+
+.glanceList {
+  margin: 0 0 18px;
+}
+
+.glanceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.glanceRow dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.glanceRow dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.glanceActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.glanceBtnPrimary,
+.glanceBtnSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.glanceBtnPrimary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.glanceBtnPrimary:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.glanceBtnSecondary {
+  border: 1px solid var(--border);
+  color: var(--heading);
+  background: var(--surface-subtle);
+}
+
+.glanceBtnSecondary:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .fullLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glance {
+    display: none;
+  }
 }
 
 .pageHeader,
@@ -9,26 +121,26 @@
 }
 
 .eyebrow {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
   margin: 0 0 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   letter-spacing: 0.02em;
 }
 
-/* Serif italic: page heroes only */
 .pageTitle {
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 6vw, 3.5rem);
-  font-weight: 400;
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5.5vw, 3.25rem);
+  font-weight: 800;
   color: var(--heading);
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 
-/* Work page: sans body, serif only on page title (see globals h1) */
 .workProse {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
@@ -111,7 +223,8 @@
 }
 
 .accNum {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   color: var(--muted);
   min-width: 2rem;
@@ -146,7 +259,8 @@
   font-size: 0.8rem;
   color: var(--muted);
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .accChevron {
@@ -236,7 +350,8 @@
   margin: 0;
   font-size: 0.85rem;
   color: var(--muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
 }
 
 .badge {
@@ -263,7 +378,7 @@
   letter-spacing: 0.12em;
   color: var(--primary);
   margin: 0 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .tldr {

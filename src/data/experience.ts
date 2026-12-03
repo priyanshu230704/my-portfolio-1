@@ -47,7 +47,7 @@ export const workExperiences: WorkExperience[] = [
     tldr:
       "Building esports products end to end — Flutter apps, tournament tooling, shop checkout, and a React admin panel — plus keeping 16Score running after the acquisition.",
     achievements: [
-      "Shipped 16Arena, a Flutter tournament platform with real-time chat, push notifications, and org/team workflows.",
+      "Shipped 16Arena (40K+ downloads), a Flutter tournament platform with real-time chat, push notifications, and org/team workflows.",
       "Built 16TMS for multi-game tournament operations and 16Arena Shop with inventory, cart, and Razorpay checkout.",
       "Developed a React admin panel for operations data across organizations, teams, and users.",
       "Continued 16Score (live scores and match stats) as part of the merged product line.",

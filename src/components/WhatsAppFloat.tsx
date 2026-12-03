@@ -1,7 +1,6 @@
 import { FaWhatsapp } from 'react-icons/fa';
+import { WHATSAPP_URL } from '@/lib/contact';
 import styles from './WhatsAppFloat.module.css';
-
-const WHATSAPP_URL = 'https://wa.me/919662969044';
 
 const WhatsAppFloat = () => {
   return (

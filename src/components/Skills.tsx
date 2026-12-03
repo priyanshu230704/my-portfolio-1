@@ -8,7 +8,6 @@ const skillCategories = [
       "CSS3",
       "JavaScript",
       "React.js",
-      "Bootstrap",
       "Responsive UI"
     ]
   },
@@ -28,8 +27,6 @@ const skillCategories = [
       "Python",
       "Django",
       "Django REST Framework",
-      "PHP",
-      "Laravel",
       "REST APIs"
     ]
   },

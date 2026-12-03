@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -20,17 +19,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-});
-
 const siteUrl = getSiteUrl();
-const siteTitle = "Priyanshu Chavda | Full Stack Developer";
+const siteTitle = "Priyanshu Chavda | Software Engineer — Mobile & Web, Full-Stack";
 const siteDescription =
-  "Full-stack developer building Flutter apps, Django APIs, and React interfaces. Open to remote freelance and full-time roles.";
+  "Software engineer for mobile & web — full-stack with Flutter, Django and React. Open to full-time roles and 20–40 hrs/week remote contracts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
