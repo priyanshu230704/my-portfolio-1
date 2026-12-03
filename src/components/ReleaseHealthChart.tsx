@@ -156,27 +156,30 @@ export function ReleaseHealthChart({ health }: ReleaseHealthChartProps) {
 
       <p className={styles.note}>{health.note}</p>
 
-      <table className={styles.srOnly}>
-        <caption>{health.eyebrow}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Release</th>
-            <th scope="col">Date</th>
-            <th scope="col">Crash-free users</th>
-            <th scope="col">Crash-free sessions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {points.map((p) => (
-            <tr key={p.version}>
-              <td>{p.version}</td>
-              <td>{p.dateLabel}</td>
-              <td>{p.crashFreeUsers}%</td>
-              <td>{p.crashFreeSessions}%</td>
+      {/* Tables ignore width:1px, so the visually-hidden box is a wrapper div. */}
+      <div className={styles.srOnly}>
+        <table>
+          <caption>{health.eyebrow}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Release</th>
+              <th scope="col">Date</th>
+              <th scope="col">Crash-free users</th>
+              <th scope="col">Crash-free sessions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map((p) => (
+              <tr key={p.version}>
+                <td>{p.version}</td>
+                <td>{p.dateLabel}</td>
+                <td>{p.crashFreeUsers}%</td>
+                <td>{p.crashFreeSessions}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

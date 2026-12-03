@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useHydrated } from '@/lib/useClient';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, X, ChevronLeft, ChevronRight, Check, ArrowUpRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Check, ArrowUpRight } from 'lucide-react';
 import { ProjectStoreLinks } from './store/ProjectStoreLinks';
 import { getStoreKind } from '@/lib/storeUrls';
 import extStyles from './store/StoreHoverCard.module.css';
@@ -32,7 +33,6 @@ interface ProjectProps {
 const ProjectCard = ({
   title,
   description,
-  image,
   tags,
   liveLink,
   playStoreLink,
@@ -44,11 +44,7 @@ const ProjectCard = ({
 }: ProjectProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -127,10 +123,10 @@ const ProjectCard = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className={`${extStyles.ext} ${styles.footerExtBtn}`}
+                  className={`${extStyles.ext} ${styles.footerLink} ${styles.footerExtBtn}`}
                 >
                   preview
-                  <Eye className={extStyles.extIcon} size={11} aria-hidden />
+                  <ArrowUpRight className={extStyles.extIcon} aria-hidden />
                 </button>
               )}
               {webUrl && (
@@ -138,7 +134,7 @@ const ProjectCard = ({
                   href={webUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={extStyles.ext}
+                  className={`${extStyles.ext} ${styles.footerLink}`}
                 >
                   live demo
                   <ArrowUpRight className={extStyles.extIcon} aria-hidden />
@@ -149,7 +145,7 @@ const ProjectCard = ({
                   href={githubLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={extStyles.ext}
+                  className={`${extStyles.ext} ${styles.footerLink}`}
                 >
                   github
                   <ArrowUpRight className={extStyles.extIcon} aria-hidden />

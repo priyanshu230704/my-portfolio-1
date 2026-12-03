@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useSyncExternalStore } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -14,38 +14,39 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => {},
 });
 
-function applyTheme(theme: Theme) {
+/*
+ * The inline script in layout.tsx sets <html data-theme> before first paint
+ * (saved choice, else the OS preference). That attribute is the source of
+ * truth; React just subscribes to it.
+ */
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  return () => {
+    listeners.delete(onChange);
+  };
+}
+
+function readTheme(): Theme {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function writeTheme(theme: Theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try {
     localStorage.setItem('theme', theme);
   } catch {
-    /* ignore */
+    /* storage unavailable (private mode) — theme still applies for this visit */
   }
+  listeners.forEach((fn) => fn());
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
-
-  useEffect(() => {
-    let initial: Theme = 'dark';
-    try {
-      const stored = localStorage.getItem('theme');
-      if (stored === 'light' || stored === 'dark') {
-        initial = stored;
-      }
-    } catch {
-      /* ignore */
-    }
-    setTheme(initial);
-    applyTheme(initial);
-  }, []);
+  const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => 'dark');
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: Theme = prev === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
-      return next;
-    });
+    writeTheme(readTheme() === 'dark' ? 'light' : 'dark');
   }, []);
 
   return (

@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Code2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ChevronDown, Code2, Moon, Sun } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { useTheme } from './ThemeProvider';
 import styles from './Navbar.module.css';
 
 const homeSections = [
   { href: '/#skills', label: 'Skills' },
   { href: '/#projects', label: 'Projects' },
-  { href: '/work', label: 'Work' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#faq', label: 'FAQ' },
   { href: '/#contact', label: 'Contact' },
@@ -22,10 +23,19 @@ const navItems = [
   { href: '/resume', label: 'Resume' },
 ];
 
+// Mobile menu: pages first, then home-page sections. Sections that duplicate
+// a page (Projects) or the Hire Me button (Contact) are left out.
+const mobilePages = [{ href: '/', label: 'Home' }, ...navItems];
+const mobileSections = homeSections.filter(
+  (s) => s.href !== '/#projects' && s.href !== '/#contact',
+);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
   const homeRef = useRef<HTMLLIElement>(null);
+  const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
 
   const closeMenu = () => setIsOpen(false);
   const toggleMenu = () => setIsOpen((open) => !open);
@@ -127,7 +137,8 @@ const Navbar = () => {
 
       <div
         className={`${styles.mobileMenu} ${isOpen ? styles.mobileMenuOpen : ''}`}
-        aria-hidden={!isOpen}
+        // inert while closed: the off-screen links stay out of the tab order
+        inert={!isOpen}
       >
         <div className={styles.mobileMenuHeader}>
           <span className={styles.mobileMenuLabel}>Menu</span>
@@ -142,29 +153,45 @@ const Navbar = () => {
           </button>
         </div>
 
-        <ul className={styles.mobileNavLinks}>
-          <li className={styles.mobileGroupLabel}>Home</li>
-          {homeSections.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={styles.mobileSubLink} onClick={closeMenu}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} onClick={closeMenu}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.mobileNav}>
+          <p className={styles.mobileGroupLabel}>Pages</p>
+          <ul className={styles.mobileNavLinks}>
+            {mobilePages.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`${styles.mobileLink} ${active ? styles.mobileLinkActive : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className={styles.mobileGroupLabel}>On the home page</p>
+          <ul className={styles.mobileNavLinks}>
+            {mobileSections.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={styles.mobileLink} onClick={closeMenu}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className={styles.mobileMenuFooter}>
-          <div className={styles.mobileThemeRow}>
-            <ThemeToggle />
-            <span>Theme</span>
-          </div>
+          <button type="button" className={styles.mobileThemeRow} onClick={toggleTheme}>
+            <span>{theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
+            <span className={styles.mobileThemeIcon} aria-hidden>
+              {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
+            </span>
+          </button>
           <Link href="/#contact" className={styles.mobileContactBtn} onClick={closeMenu}>
             Hire Me
           </Link>

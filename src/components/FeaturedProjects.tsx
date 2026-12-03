@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import ProjectCard from './ProjectCard';
+import { APPS } from '@/data/apps';
 import styles from './FeaturedProjects.module.css';
 
 export type Project = {
@@ -48,10 +49,8 @@ const featuredProjects: Project[] = [
       "Integrated Firebase for push notifications and analytics on both backend and app side",
       "Contributed to AWS deployment, server hosting, and production environment management"
     ],
-    playStoreLink:
-      "https://play.google.com/store/apps/details?id=com.discountbuddy.app",
-    appStoreLink:
-      "https://apps.apple.com/in/app/discount-buddy-deals/id6760362068",
+    playStoreLink: APPS.discountBuddy.playStore,
+    appStoreLink: APPS.discountBuddy.appStore,
   },
   {
     title: "ChitChat (Personal Project)",
@@ -115,10 +114,8 @@ const companyProjects: Project[] = [
       "Redesigned the application with a modern premium UI, custom animations, and improved typography.",
       "Optimized app performance and navigation using GetX state management with efficient local caching."
     ],
-    playStoreLink:
-      "https://play.google.com/store/apps/details?id=com.bluexkye.sixteenscore",
-    appStoreLink:
-      "https://apps.apple.com/in/app/16score-live-esports-scores/id6751777140",
+    playStoreLink: APPS.sixteenScore.playStore,
+    appStoreLink: APPS.sixteenScore.appStore,
   },
   {
     title: "16Arena",
@@ -141,10 +138,8 @@ const companyProjects: Project[] = [
       "Improved app performance and navigation using GetX state management.",
       "Integrated monetization features such as offerwalls and wallet balance management."
     ],
-    playStoreLink:
-      "https://play.google.com/store/apps/details?id=com.sixteenarena.app",
-    appStoreLink:
-      "https://apps.apple.com/in/app/16arena-games-esports-shop/id6759313578",
+    playStoreLink: APPS.sixteenArena.playStore,
+    appStoreLink: APPS.sixteenArena.appStore,
   },
   {
     title: "16Arena Shop",
@@ -206,11 +201,13 @@ function getCardsPerView(width: number) {
 }
 
 const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitle: string; projects: Project[] }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [rawIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
 
   const maxIndex = Math.max(0, projects.length - cardsPerView);
+  // Clamp at render time so a resize (fewer slides) never leaves us past the end.
+  const currentIndex = Math.min(rawIndex, maxIndex);
   const canScroll = maxIndex > 0;
 
   useEffect(() => {
@@ -220,16 +217,15 @@ const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitl
     return () => window.removeEventListener('resize', updateCardsPerView);
   }, []);
 
-  useEffect(() => {
-    setCurrentIndex((prev) => Math.min(prev, maxIndex));
-  }, [maxIndex]);
-
   const goNext = useCallback(() => {
     setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   }, [maxIndex]);
 
   const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+    setCurrentIndex((prev) => {
+      const shown = Math.min(prev, maxIndex);
+      return shown <= 0 ? maxIndex : shown - 1;
+    });
   }, [maxIndex]);
 
   useEffect(() => {

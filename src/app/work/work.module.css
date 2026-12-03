@@ -1,4 +1,7 @@
 .page {
   padding-top: var(--page-top);
   padding-bottom: var(--section-padding-y);
+  /* Side gutter — the work layout isn't inside a <section>, so it doesn't get one for free. */
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
 }

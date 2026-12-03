@@ -24,3 +24,6 @@ npm-debug.log*
 
 # Keep PDF worker for production builds
 !public/pdf.worker.min.js
+
+# local agent tooling
+.agents/

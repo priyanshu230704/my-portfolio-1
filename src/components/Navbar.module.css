@@ -256,17 +256,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 24px;
-    margin-bottom: 8px;
+    padding-bottom: 16px;
     border-bottom: 1px solid var(--border);
   }
 
   .mobileMenuLabel {
+    padding-left: 12px;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--primary-light);
+    color: var(--heading);
   }
 
   .closeBtn {
@@ -298,61 +298,93 @@
     transform: rotate(-45deg);
   }
 
+  .mobileNav {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 4px;
+  }
+
+  /* One row style for every link; left edges line up with group labels. */
+  .mobileGroupLabel {
+    margin: 14px 0 4px;
+    padding: 0 12px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
   .mobileNavLinks {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    padding-top: 8px;
-    overflow-y: auto;
+    gap: 2px;
   }
 
-  .mobileGroupLabel {
-    padding: 12px 14px 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--primary-light);
-  }
-
-  .mobileSubLink {
-    font-size: 0.95rem !important;
-    font-weight: 500 !important;
-    color: var(--muted) !important;
-  }
-
-  .mobileNavLinks li a {
+  .mobileLink {
     display: block;
-    padding: 14px;
-    font-size: 1.05rem;
-    font-weight: 600;
+    padding: 9px 12px;
+    font-size: 1rem;
+    font-weight: 500;
     color: var(--text-body);
     text-decoration: none;
-    border-radius: 12px;
+    border-radius: 10px;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .mobileNavLinks li a:hover {
+  .mobileLink:active {
     background: var(--surface-hover);
-    color: var(--heading);
+  }
+
+  .mobileLinkActive {
+    background: var(--surface-subtle);
+    color: var(--primary);
+    font-weight: 600;
   }
 
   .mobileMenuFooter {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--border);
   }
 
   .mobileThemeRow {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-body);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .mobileThemeRow:active {
+    background: var(--surface-hover);
+  }
+
+  /* Hover tint only where a real pointer exists — on touch it sticks after a tap. */
+  @media (hover: hover) {
+    .mobileLink:hover,
+    .mobileThemeRow:hover {
+      background: var(--surface-hover);
+      color: var(--heading);
+    }
+  }
+
+  .mobileThemeIcon {
+    display: flex;
     color: var(--muted);
-    font-size: 0.9rem;
   }
 
   .mobileContactBtn {

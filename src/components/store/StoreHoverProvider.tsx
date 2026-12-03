@@ -11,11 +11,8 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
-import {
-  getStoreKind,
-  storeWhereLabel,
-  type StoreKind,
-} from '@/lib/storeUrls';
+import { storeWhereLabel, type StoreKind } from '@/lib/storeUrls';
+import { useHydrated, useMediaQuery } from '@/lib/useClient';
 import styles from './StoreHoverCard.module.css';
 
 export type StoreHoverTarget = {
@@ -66,8 +63,8 @@ function positionCard(card: HTMLDivElement, anchor: HTMLElement) {
 }
 
 export function StoreHoverProvider({ children }: { children: ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-  const [canHover, setCanHover] = useState(false);
+  const mounted = useHydrated();
+  const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
   const [target, setTarget] = useState<StoreHoverTarget | null>(null);
   const [phase, setPhase] = useState<Phase>('hidden');
   const [btnLabel, setBtnLabel] = useState('');
@@ -117,11 +114,6 @@ export function StoreHoverProvider({ children }: { children: ReactNode }) {
     },
     [clearTimers],
   );
-
-  useEffect(() => {
-    setMounted(true);
-    setCanHover(window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-  }, []);
 
   useEffect(() => {
     if (!target || !cardRef.current) return;

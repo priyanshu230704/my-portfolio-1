@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import styles from './Footer.module.css';
 
 const Footer = () => {
@@ -9,13 +10,13 @@ const Footer = () => {
         </div>
         <div className={styles.right}>
           <ul className={styles.links}>
-            <li><a href="/work">Work</a></li>
-            <li><a href="/projects">Projects</a></li>
-            <li><a href="/#skills">Skills</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/resume">Resume</a></li>
-            <li><a href="/#faq">FAQ</a></li>
-            <li><a href="/#contact">Hire Me</a></li>
+            <li><Link href="/work">Work</Link></li>
+            <li><Link href="/projects">Projects</Link></li>
+            <li><Link href="/#skills">Skills</Link></li>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/resume">Resume</Link></li>
+            <li><Link href="/#faq">FAQ</Link></li>
+            <li><Link href="/#contact">Hire Me</Link></li>
           </ul>
         </div>
       </div>

@@ -5,7 +5,7 @@
 
 .pageHeader,
 .homeHeader {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .eyebrow {
@@ -32,7 +32,7 @@
 .workProse {
   font-family: var(--font-sans);
   font-size: 0.9375rem;
-  line-height: 1.75;
+  line-height: 1.65;
   color: var(--text-body);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .outro {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
 }
 
 .inlineLink,
@@ -174,11 +174,12 @@
   padding: 0 4px 20px 3rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  /* Only spacing source between blocks — children carry no outer margins. */
+  gap: 0.875rem;
 }
 
 .allWork {
-  margin: 2.5rem 0 0;
+  margin: 2rem 0 0;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
@@ -186,18 +187,19 @@
 
 /* —— Full work page —— */
 .fullItem {
-  padding: 2rem 0;
+  padding: 1.5rem 0;
   border-bottom: 1px solid var(--border);
 }
 
 .fullItem:last-child {
   border-bottom: none;
+  padding-bottom: 0;
 }
 
 .fullHead {
   display: flex;
   gap: 16px;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.875rem;
 }
 
 .fullHeadText {
@@ -250,7 +252,7 @@
 }
 
 .tldrWrap {
-  margin-bottom: 1rem;
+  margin: 0;
 }
 
 .tldrLabel,
@@ -295,12 +297,8 @@
   margin: 0;
 }
 
-.narrativeFooter {
-  margin-top: 1rem;
-}
-
 .longSection {
-  margin-top: 1rem;
+  margin: 0;
 }
 
 .list {
@@ -312,7 +310,11 @@
 .list li {
   position: relative;
   padding-left: 1.1rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.list li:last-child {
+  margin-bottom: 0;
 }
 
 .list li::before {
@@ -326,6 +328,12 @@
   .accTrigger {
     grid-template-columns: auto 1fr auto;
     grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+
+  .accNum {
+    min-width: 0;
   }
 
   .accDates {
@@ -345,6 +353,26 @@
 
   .pageHeader,
   .homeHeader {
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pageTitle {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  /* Number sits inline with the company on narrow screens instead of
+     reserving an indented column. */
+  .fullHead {
+    gap: 10px;
+  }
+
+  .fullHead .accNum {
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  .fullItem {
+    padding: 1.25rem 0;
   }
 }

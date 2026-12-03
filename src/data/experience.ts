@@ -1,3 +1,5 @@
+import { APPS, storeLinksFor } from "./apps";
+
 export type ExperienceLink = {
   label: string;
   href: string;
@@ -51,30 +53,8 @@ export const workExperiences: WorkExperience[] = [
       "Continued 16Score (live scores and match stats) as part of the merged product line.",
     ],
     links: [
-      {
-        label: "play store",
-        href: "https://play.google.com/store/apps/details?id=com.sixteenarena.app",
-        appName: "16Arena",
-        icon: "/store-icons/16arena.jpg",
-      },
-      {
-        label: "app store",
-        href: "https://apps.apple.com/in/app/16arena-games-esports-shop/id6759313578",
-        appName: "16Arena",
-        icon: "/store-icons/16arena.jpg",
-      },
-      {
-        label: "play store",
-        href: "https://play.google.com/store/apps/details?id=com.bluexkye.sixteenscore",
-        appName: "16Score",
-        icon: "/store-icons/16score.jpg",
-      },
-      {
-        label: "app store",
-        href: "https://apps.apple.com/in/app/16score-live-esports-scores/id6751777140",
-        appName: "16Score",
-        icon: "/store-icons/16score.jpg",
-      },
+      ...storeLinksFor(APPS.sixteenArena),
+      ...storeLinksFor(APPS.sixteenScore),
       {
         label: "16Arena Shop",
         href: "https://shop.16arena.com",
@@ -129,20 +109,7 @@ export const workExperiences: WorkExperience[] = [
       "Implemented role-based auth and management dashboards for restaurants.",
       "Handled AWS deployment, updates, and production troubleshooting.",
     ],
-    links: [
-      {
-        label: "play store",
-        href: "https://play.google.com/store/apps/details?id=com.discountbuddy.app",
-        appName: "DiscountBuddy",
-        icon: "/store-icons/discountbuddy.jpg",
-      },
-      {
-        label: "app store",
-        href: "https://apps.apple.com/in/app/discount-buddy-deals/id6760362068",
-        appName: "DiscountBuddy",
-        icon: "/store-icons/discountbuddy.jpg",
-      },
-    ],
+    links: storeLinksFor(APPS.discountBuddy),
   },
   {
     role: "Full Stack Developer",

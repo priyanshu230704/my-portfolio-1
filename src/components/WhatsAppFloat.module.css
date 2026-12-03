@@ -2,7 +2,8 @@
   position: fixed;
   right: 24px;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-  z-index: 1100;
+  /* Above page content, below the navbar layer (1000) so the open mobile menu covers it. */
+  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: center;

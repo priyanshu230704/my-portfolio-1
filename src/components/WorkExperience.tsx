@@ -133,12 +133,10 @@ function HomeExperienceList() {
               </button>
               <div
                 className={`${styles.accPanel} ${isOpen ? styles.accPanelOpen : ''}`}
-                aria-hidden={!isOpen}
+                // inert: collapsed panels drop out of the tab order and the a11y tree
+                inert={!isOpen}
               >
-                <RoleContent
-                  exp={exp}
-                  variant={index === 0 ? 'home-preview' : 'home-preview'}
-                />
+                <RoleContent exp={exp} variant="home-preview" />
               </div>
             </li>
           );

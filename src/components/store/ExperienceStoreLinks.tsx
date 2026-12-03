@@ -28,7 +28,7 @@ export function ExperienceStoreLinks({ links, webLinkClassName }: Props) {
   const multiApp = storeGroups.length > 1;
 
   return (
-    <>
+    <div className={styles.rows}>
       {storeGroups.map(([appName, group]) => (
         <p key={appName} className={styles.row}>
           {multiApp && appName && (
@@ -63,6 +63,6 @@ export function ExperienceStoreLinks({ links, webLinkClassName }: Props) {
           ))}
         </p>
       )}
-    </>
+    </div>
   );
 }
