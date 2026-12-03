@@ -341,6 +341,7 @@ const ProjectsSection = ({ eyebrow, title, subtitle, projects }: { eyebrow: stri
 const FeaturedProjects = () => {
   return (
     <section id="projects" className={styles.projects}>
+      <h1 className="sr-only">Projects by Priyanshu Chavda</h1>
       <ProjectsSection
         eyebrow="Client & independent work"
         title="Featured Projects"

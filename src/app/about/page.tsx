@@ -1,9 +1,12 @@
 import About from "@/components/About";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About | Priyanshu Chavda",
-  description: "Learn more about Priyanshu Chavda, a full-stack software engineer for mobile & web with 2.5+ years building Flutter, Django and React products.",
-};
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "Priyanshu Chavda is a software engineer from Ahmedabad, India, with 2.5+ years building Flutter apps, Django APIs and React products for startups and clients.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

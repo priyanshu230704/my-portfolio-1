@@ -32,9 +32,10 @@ const About = () => {
       <div className={styles.container}>
         <div className={styles.left}>
           <p className={styles.eyebrow}>about</p>
-          <h2 className={styles.sectionTitle}>
+          {/* Only rendered on /about, so this is the page's h1. */}
+          <h1 className={styles.sectionTitle}>
             Engineer who cares about the product, not just the code.
-          </h2>
+          </h1>
           <div className={styles.overview}>
             <p className={styles.overviewText}>
               I&apos;m a software engineer focused on mobile &amp; web — full-stack, with
@@ -78,8 +79,8 @@ const About = () => {
         <div className={styles.right}>
           <div className={styles.profileWrapper}>
             <Image
-              src="/me.png"
-              alt="Priyanshu Chavda"
+              src="/me.jpg"
+              alt="Priyanshu Chavda, software engineer"
               width={400}
               height={400}
               className={styles.profileImg}

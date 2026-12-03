@@ -118,6 +118,16 @@
   margin: 0;
 }
 
+/* Visually hidden, still read by screen readers and search engines. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Form controls don't inherit the page font by default (they fall back to Arial). */
 button,
 input,
