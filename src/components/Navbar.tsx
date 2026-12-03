@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, Code2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { ChevronDown, Code2, Moon, Sun } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
+import { useTheme } from './ThemeProvider';
 import styles from './Navbar.module.css';
 
 const homeSections = [
@@ -14,15 +17,25 @@ const homeSections = [
 ];
 
 const navItems = [
+  { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
   { href: '/resume', label: 'Resume' },
 ];
 
+// Mobile menu: pages first, then home-page sections. Sections that duplicate
+// a page (Projects) or the Hire Me button (Contact) are left out.
+const mobilePages = [{ href: '/', label: 'Home' }, ...navItems];
+const mobileSections = homeSections.filter(
+  (s) => s.href !== '/#projects' && s.href !== '/#contact',
+);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
   const homeRef = useRef<HTMLLIElement>(null);
+  const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
 
   const closeMenu = () => setIsOpen(false);
   const toggleMenu = () => setIsOpen((open) => !open);
@@ -56,7 +69,7 @@ const Navbar = () => {
               <Code2 size={18} strokeWidth={2.25} />
             </span>
             <span className={styles.logoText}>
-              <span className={styles.logoPrimary}>Priyansu</span>
+              <span className={styles.logoPrimary}>Priyanshu</span>
               <span className={styles.logoSecondary}> Chavda</span>
             </span>
           </Link>
@@ -80,16 +93,27 @@ const Navbar = () => {
             onMouseEnter={() => setHomeOpen(true)}
             onMouseLeave={() => setHomeOpen(false)}
           >
-            <button
-              type="button"
-              className={`${styles.navLink} ${styles.dropdownTrigger} ${homeOpen ? styles.navLinkActive : ''}`}
-              onClick={() => setHomeOpen((open) => !open)}
-              aria-expanded={homeOpen}
-              aria-haspopup="true"
-            >
-              Home
-              <ChevronDown size={16} className={`${styles.chevron} ${homeOpen ? styles.chevronOpen : ''}`} />
-            </button>
+            {/* "Home" navigates; the chevron (or hover) opens the section list. */}
+            <span className={styles.dropdownTrigger}>
+              <Link
+                href="/"
+                className={`${styles.navLink} ${pathname === '/' ? styles.navLinkCurrent : ''}`}
+                aria-current={pathname === '/' ? 'page' : undefined}
+                onClick={() => setHomeOpen(false)}
+              >
+                Home
+              </Link>
+              <button
+                type="button"
+                className={styles.chevronBtn}
+                onClick={() => setHomeOpen((open) => !open)}
+                aria-expanded={homeOpen}
+                aria-haspopup="true"
+                aria-label="Show home page sections"
+              >
+                <ChevronDown size={16} className={`${styles.chevron} ${homeOpen ? styles.chevronOpen : ''}`} />
+              </button>
+            </span>
             <ul className={`${styles.dropdown} ${homeOpen ? styles.dropdownOpen : ''}`}>
               {homeSections.map((item) => (
                 <li key={item.href}>
@@ -104,13 +128,23 @@ const Navbar = () => {
               ))}
             </ul>
           </li>
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={styles.navLink}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const current = pathname === item.href;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`${styles.navLink} ${current ? styles.navLinkCurrent : ''}`}
+                  aria-current={current ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
+          <li>
+            <ThemeToggle />
+          </li>
           <li>
             <Link href="/#contact" className={styles.contactBtn}>
               Hire Me
@@ -121,7 +155,8 @@ const Navbar = () => {
 
       <div
         className={`${styles.mobileMenu} ${isOpen ? styles.mobileMenuOpen : ''}`}
-        aria-hidden={!isOpen}
+        // inert while closed: the off-screen links stay out of the tab order
+        inert={!isOpen}
       >
         <div className={styles.mobileMenuHeader}>
           <span className={styles.mobileMenuLabel}>Menu</span>
@@ -136,25 +171,45 @@ const Navbar = () => {
           </button>
         </div>
 
-        <ul className={styles.mobileNavLinks}>
-          <li className={styles.mobileGroupLabel}>Home</li>
-          {homeSections.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className={styles.mobileSubLink} onClick={closeMenu}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-          {navItems.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} onClick={closeMenu}>
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.mobileNav}>
+          <p className={styles.mobileGroupLabel}>Pages</p>
+          <ul className={styles.mobileNavLinks}>
+            {mobilePages.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`${styles.mobileLink} ${active ? styles.mobileLinkActive : ''}`}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={closeMenu}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className={styles.mobileGroupLabel}>On the home page</p>
+          <ul className={styles.mobileNavLinks}>
+            {mobileSections.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={styles.mobileLink} onClick={closeMenu}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className={styles.mobileMenuFooter}>
+          <button type="button" className={styles.mobileThemeRow} onClick={toggleTheme}>
+            <span>{theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
+            <span className={styles.mobileThemeIcon} aria-hidden>
+              {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
+            </span>
+          </button>
           <Link href="/#contact" className={styles.mobileContactBtn} onClick={closeMenu}>
             Hire Me
           </Link>

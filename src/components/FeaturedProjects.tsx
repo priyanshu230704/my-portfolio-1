@@ -2,14 +2,23 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import ProjectCard from './ProjectCard';
+import { APPS } from '@/data/apps';
 import styles from './FeaturedProjects.module.css';
 
 export type Project = {
   title: string;
   description: string;
   tags: string[];
+  /** One line for the card. Full `description` is shown in the details view. */
+  summary?: string;
+  /** Three short points for the card. Full `features` are shown in the details view. */
+  highlights?: string[];
+  /** Headline number for the card, e.g. "40K+ downloads". */
+  metric?: string;
   features?: string[];
   liveLink?: string;
+  playStoreLink?: string;
+  appStoreLink?: string;
   githubLink?: string;
   image?: string;
   previewImages?: { title: string; src: string }[];
@@ -18,6 +27,8 @@ export type Project = {
 const featuredProjects: Project[] = [
   {
     title: "GitHub Organization & Activity Tracker",
+    summary: "Engineering analytics dashboard tracking commits, PRs and code reviews across an organization.",
+    highlights: ["Live activity across all branches, PRs and reviews", "1-click GitHub PAT auth and GitHub App webhooks", "Filters by date, developer, repo, branch and type"],
     description: "Enterprise-grade full-stack analytics dashboard that tracks commits across all branches, pull request lifecycles, code reviews, diffs, and developer velocity in real time.",
     tags: ["React", "Node.js", "Express", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Octokit"],
     features: [
@@ -36,8 +47,10 @@ const featuredProjects: Project[] = [
   },
   {
     title: "DiscountBuddy (Client Project)",
+    summary: "Deals app for discovering offers, redeeming them by QR and booking restaurant tables.",
+    highlights: ["Flutter app on a Django REST + PostgreSQL backend", "Auth, push notifications and Firebase analytics", "AWS deployment and production support"],
     description: "A smart deals and savings app that helps users discover the best discounts, coupons, and offers from multiple brands and stores in one place.",
-    tags: ["Flutter", "Django rest framework", "PostgreSQL", "AWS", "REST APIs", "App Deployment"],
+    tags: ["Flutter", "Django REST Framework", "PostgreSQL", "AWS", "REST APIs", "App Deployment"],
     features: [
       "Developed a cross-platform mobile application using Flutter with Django REST Framework backend",
       "Contributed to backend development in Django, including API integration and data management",
@@ -46,10 +59,13 @@ const featuredProjects: Project[] = [
       "Integrated Firebase for push notifications and analytics on both backend and app side",
       "Contributed to AWS deployment, server hosting, and production environment management"
     ],
-    liveLink: "https://play.google.com/store/apps/details?id=com.discountbuddy.app"
+    playStoreLink: APPS.discountBuddy.playStore,
+    appStoreLink: APPS.discountBuddy.appStore,
   },
   {
     title: "ChitChat (Personal Project)",
+    summary: "Real-time chat app with secure login and a clean, minimal interface.",
+    highlights: ["Live messaging over WebSockets (Django Channels)", "JWT authentication and session handling", "REST APIs for users and conversations"],
     description: "A real-time chat application designed for seamless and secure communication with a clean, minimal user experience.",
     tags: ["Flutter", "Django", "Django Channels", "JWT Authentication", "WebSockets", "REST APIs"],
     features: [
@@ -63,6 +79,9 @@ const featuredProjects: Project[] = [
   },
   {
     title: "InvoiceGen (Real-World Problem Solution)",
+    summary: "Invoice generator that replaced manual Canva invoices for a small business.",
+    highlights: ["Reusable templates with pre-filled company details", "One-click PDF generation and instant sharing", "Built for non-technical owners — minimal input"],
+    metric: "Minutes → seconds per invoice",
     description: "A custom invoice generation system built to solve inefficiencies in manual invoice creation for small businesses.",
     tags: ["Flutter", "PDF Generation"],
     features: [
@@ -75,6 +94,8 @@ const featuredProjects: Project[] = [
   },
   {
     title: "16Share – P2P Offline File Transfer App",
+    summary: "Offline peer-to-peer file sharing over local Wi-Fi — no internet needed.",
+    highlights: ["Auto device discovery over UDP, QR pairing", "TCP engine streaming large files in 64 KB chunks", "Native Kotlin via Platform Channels"],
     description: "High-speed peer-to-peer file sharing application enabling direct device-to-device transfer over local WiFi without internet.",
     tags: ["Flutter", "Kotlin", "TCP/UDP Sockets", "Android SDK", "Platform Channels"],
     features: [
@@ -92,6 +113,8 @@ const featuredProjects: Project[] = [
 const companyProjects: Project[] = [
   {
     title: "16Score",
+    summary: "Esports companion app with live match scores, player stats and tournament brackets.",
+    highlights: ["Live scores and match updates over WebSockets", "Brackets, points tables and match scheduling", "Team and player analytics with history"],
     description: "Esports Live Score & Statistics Platform. A real-time esports companion app that delivers live match updates, player statistics, and performance insights.",
     tags: [
       "Flutter",
@@ -110,10 +133,14 @@ const companyProjects: Project[] = [
       "Redesigned the application with a modern premium UI, custom animations, and improved typography.",
       "Optimized app performance and navigation using GetX state management with efficient local caching."
     ],
-    liveLink: "https://play.google.com/store/apps/details?id=com.bluexkye.sixteenscore"
+    playStoreLink: APPS.sixteenScore.playStore,
+    appStoreLink: APPS.sixteenScore.appStore,
   },
   {
     title: "16Arena",
+    summary: "Esports tournament platform with matches, leaderboards, chat and an in-app shop.",
+    highlights: ["Brackets, scheduling and live leaderboards", "Real-time chat and online status", "In-app shop with Razorpay, wallet and offerwalls"],
+    metric: "40K+ downloads",
     description: "Tournament Management System. A complete tournament platform for managing matches, leaderboards, and player participation.",
     tags: [
       "Flutter",
@@ -133,10 +160,14 @@ const companyProjects: Project[] = [
       "Improved app performance and navigation using GetX state management.",
       "Integrated monetization features such as offerwalls and wallet balance management."
     ],
-    liveLink: "https://play.google.com/store/apps/details?id=com.sixteenarena.app"
+    playStoreLink: APPS.sixteenArena.playStore,
+    appStoreLink: APPS.sixteenArena.appStore,
   },
   {
     title: "16Arena Shop",
+    summary: "E-commerce storefront for gift cards and vouchers in the 16Arena ecosystem.",
+    highlights: ["Razorpay checkout, cart and buy-now flows", "Orders, invoices and gift-card redemption", "OTP auth, CSRF protection and ISR caching"],
+    metric: "138 Playwright E2E tests",
     description: "E-commerce platform for gift cards, vouchers, and product checkout within the 16Arena ecosystem.",
     tags: [
       "Next.js",
@@ -163,7 +194,7 @@ const companyProjects: Project[] = [
 export const homePreviewProjects: Project[] = [
   featuredProjects[1],
   featuredProjects[0],
-  companyProjects[0],
+  companyProjects[1], // 16Arena — 40K+ downloads
 ];
 
 const AUTO_SCROLL_MS = 5000;
@@ -194,12 +225,14 @@ function getCardsPerView(width: number) {
   return 3;
 }
 
-const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitle: string; projects: Project[] }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
+const ProjectsSection = ({ eyebrow, title, subtitle, projects }: { eyebrow: string; title: string; subtitle: string; projects: Project[] }) => {
+  const [rawIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
 
   const maxIndex = Math.max(0, projects.length - cardsPerView);
+  // Clamp at render time so a resize (fewer slides) never leaves us past the end.
+  const currentIndex = Math.min(rawIndex, maxIndex);
   const canScroll = maxIndex > 0;
 
   useEffect(() => {
@@ -209,16 +242,15 @@ const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitl
     return () => window.removeEventListener('resize', updateCardsPerView);
   }, []);
 
-  useEffect(() => {
-    setCurrentIndex((prev) => Math.min(prev, maxIndex));
-  }, [maxIndex]);
-
   const goNext = useCallback(() => {
     setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   }, [maxIndex]);
 
   const goPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+    setCurrentIndex((prev) => {
+      const shown = Math.min(prev, maxIndex);
+      return shown <= 0 ? maxIndex : shown - 1;
+    });
   }, [maxIndex]);
 
   useEffect(() => {
@@ -236,6 +268,7 @@ const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitl
   return (
     <div className={styles.sectionWrapper}>
       <div className={styles.sectionHeader}>
+        <p className={styles.sectionEyebrow}>{eyebrow}</p>
         <h2 className={styles.sectionTitle}>{title}</h2>
         <p className={styles.sectionSubtitle}>{subtitle}</p>
       </div>
@@ -308,15 +341,18 @@ const ProjectsSection = ({ title, subtitle, projects }: { title: string; subtitl
 const FeaturedProjects = () => {
   return (
     <section id="projects" className={styles.projects}>
+      <h1 className="sr-only">Projects by Priyanshu Chavda</h1>
       <ProjectsSection
+        eyebrow="Client & independent work"
         title="Featured Projects"
-        subtitle="Personal projects and experiments"
+        subtitle="Products I built end to end — from the first screen to production."
         projects={featuredProjects}
       />
 
       <ProjectsSection
+        eyebrow="Shipped at 16Arena Labs"
         title="Company Projects"
-        subtitle="Projects where I contributed as part of a team"
+        subtitle="Live esports apps and storefronts I build and maintain with the team."
         projects={companyProjects}
       />
     </section>

@@ -8,7 +8,6 @@ const skillCategories = [
       "CSS3",
       "JavaScript",
       "React.js",
-      "Bootstrap",
       "Responsive UI"
     ]
   },
@@ -28,8 +27,6 @@ const skillCategories = [
       "Python",
       "Django",
       "Django REST Framework",
-      "PHP",
-      "Laravel",
       "REST APIs"
     ]
   },
@@ -60,11 +57,13 @@ type SkillsProps = {
 };
 
 const Skills = ({ page = false }: SkillsProps) => {
+  // The dedicated /skills route needs its own h1; on the home page it's a section h2.
+  const Heading = page ? 'h1' : 'h2';
   return (
     <section id="skills" className={`${styles.skills} ${page ? styles.page : ''}`}>
       <div className={styles.header}>
         <p className={styles.subtitle}>Technologies I use to ship apps</p>
-        <h2 className={styles.sectionTitle}>Skills</h2>
+        <Heading className={styles.sectionTitle}>Skills</Heading>
       </div>
       
       <div className={styles.skillsGrid}>

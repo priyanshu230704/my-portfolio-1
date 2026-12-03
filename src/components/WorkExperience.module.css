@@ -1,0 +1,493 @@
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Full work page: left-aligned with the page edge, line length still capped. */
+.wrapFull {
+  max-width: none;
+  margin: 0;
+}
+
+/* Timeline + sticky sidebar on wide screens; timeline only below 1024px. */
+.fullLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 320px;
+  justify-content: space-between;
+  gap: 48px;
+  align-items: start;
+}
+
+.fullMain {
+  min-width: 0;
+}
+
+.glance {
+  position: sticky;
+  top: calc(var(--nav-height) + 2rem);
+  margin-top: 0.5rem;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow-rest);
+}
+
+.glanceTitle {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+}
+
+.glanceList {
+  margin: 0 0 18px;
+}
+
+.glanceRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.glanceRow dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.glanceRow dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.glanceActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.glanceBtnPrimary,
+.glanceBtnSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.glanceBtnPrimary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.glanceBtnPrimary:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.glanceBtnSecondary {
+  border: 1px solid var(--border);
+  color: var(--heading);
+  background: var(--surface-subtle);
+}
+
+.glanceBtnSecondary:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .fullLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .glance {
+    display: none;
+  }
+}
+
+.pageHeader,
+.homeHeader {
+  margin-bottom: 1.75rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  letter-spacing: 0.02em;
+}
+
+.pageTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(2.5rem, 5.5vw, 3.25rem);
+  font-weight: 800;
+  color: var(--heading);
+  margin: 0 0 14px;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.workProse {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+/* Sans: home section title */
+.sectionHeading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  font-style: normal;
+  color: var(--heading);
+  margin: 0 0 12px;
+  letter-spacing: -0.03em;
+}
+
+.intro,
+.lead,
+.outro {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-body);
+  margin: 0;
+  font-weight: 400;
+}
+
+.outro {
+  margin-top: 0.5rem;
+}
+
+.inlineLink,
+.allWorkLink {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.inlineLink:hover,
+.allWorkLink:hover {
+  color: var(--heading);
+}
+
+/* —— Home accordion —— */
+.accList,
+.fullList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.accItem {
+  border-bottom: 1px solid var(--border);
+}
+
+.accItem:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.accTrigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  color: var(--heading);
+}
+
+.accTriggerOpen {
+  padding-bottom: 12px;
+}
+
+.accNum {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--muted);
+  min-width: 2rem;
+}
+
+.accTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.accCompanyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.accCompany {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.accRole {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.accDates {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.accChevron {
+  color: var(--muted);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.accChevronOpen {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.accPanel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accPanelOpen {
+  max-height: 1200px;
+}
+
+.panelInner {
+  padding: 0 4px 20px 3rem;
+  display: flex;
+  flex-direction: column;
+  /* Only spacing source between blocks — children carry no outer margins. */
+  gap: 0.875rem;
+}
+
+.allWork {
+  margin: 2rem 0 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* —— Full work page —— */
+.fullItem {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.fullItem:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fullHead {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 0.875rem;
+}
+
+.fullHeadText {
+  flex: 1;
+  min-width: 0;
+}
+
+.companyRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.company {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--heading);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.roleTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.metaInline {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid var(--badge-border);
+  color: var(--badge-text);
+  background: var(--badge-bg);
+}
+
+.tldrWrap {
+  margin: 0;
+}
+
+.tldrLabel,
+.longLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+}
+
+.tldr {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.linkPill {
+  font-size: 0.82rem;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--primary);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.linkPill:hover {
+  border-color: var(--primary);
+  color: var(--heading);
+}
+
+.narrative,
+.narrativeFooter {
+  margin: 0;
+}
+
+.longSection {
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.list li:last-child {
+  margin-bottom: 0;
+}
+
+.list li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .accTrigger {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+
+  .accNum {
+    min-width: 0;
+  }
+
+  .accDates {
+    grid-column: 2;
+    white-space: normal;
+    font-size: 0.75rem;
+  }
+
+  .accChevron {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+  }
+
+  .panelInner {
+    padding-left: 0;
+  }
+
+  .pageHeader,
+  .homeHeader {
+    margin-bottom: 1.25rem;
+  }
+
+  .pageTitle {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+
+  /* Number sits inline with the company on narrow screens instead of
+     reserving an indented column. */
+  .fullHead {
+    gap: 10px;
+  }
+
+  .fullHead .accNum {
+    min-width: 0;
+    padding-top: 4px;
+  }
+
+  .fullItem {
+    padding: 1.25rem 0;
+  }
+}

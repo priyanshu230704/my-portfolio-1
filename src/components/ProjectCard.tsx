@@ -1,10 +1,15 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useHydrated } from '@/lib/useClient';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Check, ArrowUpRight } from 'lucide-react';
+import { ProjectStoreLinks } from './store/ProjectStoreLinks';
+import { ProjectDetails } from './ProjectDetails';
+import { getStoreKind } from '@/lib/storeUrls';
+import extStyles from './store/StoreHoverCard.module.css';
 import styles from './ProjectCard.module.css';
 
 export interface PreviewImage {
@@ -17,7 +22,12 @@ interface ProjectProps {
   description: string;
   image?: string;
   tags: string[];
+  summary?: string;
+  highlights?: string[];
+  metric?: string;
   liveLink?: string;
+  playStoreLink?: string;
+  appStoreLink?: string;
   githubLink?: string;
   features?: string[];
   compact?: boolean;
@@ -27,21 +37,22 @@ interface ProjectProps {
 const ProjectCard = ({
   title,
   description,
-  image,
   tags,
+  summary,
+  highlights,
+  metric,
   liveLink,
+  playStoreLink,
+  appStoreLink,
   githubLink,
   features,
   compact,
   previewImages,
 }: ProjectProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -60,42 +71,137 @@ const ProjectCard = ({
 
   const currentPreview = previewImages ? previewImages[activeImageIndex] : null;
 
+  // "DiscountBuddy (Client Project)" -> "DiscountBuddy"
+  const name = title.replace(/\s*\([^)]+\)\s*$/, '');
+
+  // The card is a summary written to fit — nothing is truncated with "…".
+  // Everything else (full description, all bullets, all tags) lives in the details view.
+  const cardText = summary ?? description;
+  const shownFeatures = highlights ?? features?.slice(0, 3);
+  const maxTags = compact ? 4 : 5;
+  const shownTags = tags.slice(0, maxTags);
+  const hiddenTags = tags.length - shownTags.length;
+  const playUrl =
+    playStoreLink ??
+    (liveLink && getStoreKind(liveLink) === 'play' ? liveLink : undefined);
+  const appleUrl =
+    appStoreLink ??
+    (liveLink && getStoreKind(liveLink) === 'apple' ? liveLink : undefined);
+  const webUrl =
+    liveLink && !getStoreKind(liveLink) ? liveLink : undefined;
+  const hasStoreLinks = Boolean(playUrl || appleUrl);
+
+
   return (
     <>
-      <motion.div
-        whileHover={compact ? undefined : { y: -10, scale: 1.02 }}
+      <motion.article
+        whileHover={compact ? undefined : { y: -3 }}
         className={`${styles.card} ${compact ? styles.compact : ''}`}
       >
-        <div className={styles.content}>
-          <h3 className={styles.title}>{title}</h3>
-          <p className={styles.description}>{description}</p>
-          {features && (
+        <div className={styles.body}>
+          <h3 className={styles.title}>{name}</h3>
+          {metric && <span className={styles.metric}>{metric}</span>}
+          <p className={styles.description}>{cardText}</p>
+
+          {shownFeatures && shownFeatures.length > 0 && (
             <ul className={styles.features}>
-              {features.map((feature, index) => (
-                <li key={index}>{feature}</li>
+              {shownFeatures.map((feature, index) => (
+                <li key={index}>
+                  <Check size={14} className={styles.featureIcon} aria-hidden />
+                  <span>{feature}</span>
+                </li>
               ))}
             </ul>
           )}
+
           <div className={styles.tags}>
-            {tags.map((tag, index) => (
+            {shownTags.map((tag, index) => (
               <span key={index} className={styles.tag}>{tag}</span>
             ))}
+            {hiddenTags > 0 && (
+              <button
+                type="button"
+                className={styles.tagMore}
+                onClick={() => setDetailsOpen(true)}
+                aria-label={`Show all ${tags.length} technologies`}
+              >
+                +{hiddenTags}
+              </button>
+            )}
           </div>
-          <div className={styles.buttons}>
+        </div>
+
+        <div className={styles.footer}>
+          <div className={styles.footerLinks}>
+            <button
+              type="button"
+              onClick={() => setDetailsOpen(true)}
+              className={styles.detailsBtn}
+            >
+              View details
+            </button>
             {previewImages && previewImages.length > 0 && (
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="btn btn-primary btn-sm"
+                className={`${extStyles.ext} ${styles.footerLink} ${styles.footerExtBtn}`}
               >
-                View Preview
+                preview
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
               </button>
             )}
-            {liveLink && <a href={liveLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">Live Demo</a>}
-            {githubLink && <a href={githubLink} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">GitHub</a>}
+            {webUrl && (
+              <a
+                href={webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${extStyles.ext} ${styles.footerLink}`}
+              >
+                live demo
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
+              </a>
+            )}
+            {githubLink && (
+              <a
+                href={githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${extStyles.ext} ${styles.footerLink}`}
+              >
+                github
+                <ArrowUpRight className={extStyles.extIcon} aria-hidden />
+              </a>
+            )}
           </div>
+          {hasStoreLinks && (
+            <ProjectStoreLinks
+              appName={name}
+              playStore={playUrl}
+              appStore={appleUrl}
+            />
+          )}
         </div>
-      </motion.div>
+      </motion.article>
+
+      <ProjectDetails
+        open={detailsOpen}
+        onClose={() => setDetailsOpen(false)}
+        name={name}
+        metric={metric}
+        description={description}
+        features={features}
+        tags={tags}
+        playUrl={playUrl}
+        appleUrl={appleUrl}
+        webUrl={webUrl}
+        githubLink={githubLink}
+        hasScreenshots={Boolean(previewImages?.length)}
+        onOpenScreenshots={() => {
+          setDetailsOpen(false);
+          setActiveImageIndex(0);
+          setIsModalOpen(true);
+        }}
+      />
 
       {/* Clean Fullscreen Portal Lightbox */}
       {mounted && createPortal(

@@ -20,8 +20,10 @@
 
 .links {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   list-style: none;
-  gap: 24px;
+  gap: 12px 24px;
 }
 
 .links li a {
@@ -30,7 +32,7 @@
 }
 
 .links li a:hover {
-  color: #fff;
+  color: var(--heading);
 }
 
 @media (max-width: 640px) {

@@ -35,12 +35,10 @@ function Resume() {
     setNumPages(numPages);
   };
 
-  if (!isClient) return null;
-
   return (
     <div className={styles.resumeContainer}>
       <div className={styles.header}>
-        <h2 className={styles.title}>My Resume</h2>
+        <h1 className={styles.title}>Resume</h1>
         <a
           href="/resume.pdf"
           download="Priyanshu_Chavda_Resume.pdf"
@@ -52,6 +50,7 @@ function Resume() {
       </div>
 
       <div className={styles.documentWrapper}>
+        {isClient && (
         <Document
           file="/resume.pdf"
           onLoadSuccess={onDocumentLoadSuccess}
@@ -67,6 +66,7 @@ function Resume() {
             </div>
           ))}
         </Document>
+        )}
       </div>
     </div>
   );
