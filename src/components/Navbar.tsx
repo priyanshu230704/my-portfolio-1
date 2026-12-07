@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown, Code2, Moon, Sun } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from './ThemeProvider';
+import { DARK_MODE_ENABLED } from '@/lib/theme';
 import styles from './Navbar.module.css';
 
 const homeSections = [
@@ -142,9 +143,11 @@ const Navbar = () => {
               </li>
             );
           })}
-          <li>
-            <ThemeToggle />
-          </li>
+          {DARK_MODE_ENABLED && (
+            <li>
+              <ThemeToggle />
+            </li>
+          )}
           <li>
             <Link href="/#contact" className={styles.contactBtn}>
               Hire Me
@@ -204,12 +207,14 @@ const Navbar = () => {
         </div>
 
         <div className={styles.mobileMenuFooter}>
+          {DARK_MODE_ENABLED && (
           <button type="button" className={styles.mobileThemeRow} onClick={toggleTheme}>
             <span>{theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
             <span className={styles.mobileThemeIcon} aria-hidden>
               {theme === 'dark' ? <Moon size={16} /> : <Sun size={16} />}
             </span>
           </button>
+          )}
           <Link href="/#contact" className={styles.mobileContactBtn} onClick={closeMenu}>
             Hire Me
           </Link>

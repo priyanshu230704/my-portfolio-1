@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useSyncExternalStore } from 'react';
+import { DARK_MODE_ENABLED } from '@/lib/theme';
 
 type Theme = 'light' | 'dark';
 
@@ -10,7 +11,7 @@ type ThemeContextValue = {
 };
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
 });
 
@@ -29,10 +30,12 @@ function subscribe(onChange: () => void) {
 }
 
 function readTheme(): Theme {
+  if (!DARK_MODE_ENABLED) return 'light';
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
 function writeTheme(theme: Theme) {
+  if (!DARK_MODE_ENABLED) return;
   document.documentElement.setAttribute('data-theme', theme);
   try {
     localStorage.setItem('theme', theme);
@@ -43,7 +46,9 @@ function writeTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () => 'dark');
+  const theme = useSyncExternalStore<Theme>(subscribe, readTheme, () =>
+    DARK_MODE_ENABLED ? 'dark' : 'light',
+  );
 
   const toggleTheme = useCallback(() => {
     writeTheme(readTheme() === 'dark' ? 'light' : 'dark');

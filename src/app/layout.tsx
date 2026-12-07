@@ -8,6 +8,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { StoreHoverProvider } from "@/components/store/StoreHoverProvider";
 import { getSiteUrl } from "@/lib/site";
+import { DARK_MODE_ENABLED } from "@/lib/theme";
 import { ALT_NAMES, PERSON_NAME, SITE_KEYWORDS, siteJsonLd } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -69,16 +70,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme={DARK_MODE_ENABLED ? undefined : "light"}
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        {DARK_MODE_ENABLED && (
         <script
           dangerouslySetInnerHTML={{
             // Saved choice wins; otherwise follow the OS setting. Runs before paint, so no flash.
             __html: `(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}d.setAttribute('data-theme',t);})();`,
           }}
         />
+        )}
       </head>
       <body className={geistSans.className}>
         <script

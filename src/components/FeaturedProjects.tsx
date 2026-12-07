@@ -63,6 +63,37 @@ const featuredProjects: Project[] = [
     appStoreLink: APPS.discountBuddy.appStore,
   },
   {
+    title: "Biometric Unlock",
+    summary: "Mobile app that signs you in with your face or fingerprint, backed by a Django API.",
+    highlights: [
+      "Face match with a blink check against spoofing",
+      "Fingerprint login signed by a hardware-backed key",
+      "Secure sessions with phone-lock to reopen the app"
+    ],
+    metric: "22 automated backend tests",
+    description: "Biometric Authentication System. A Flutter app and Django REST backend for passwordless sign-in using face recognition and fingerprint unlock, built the way banking apps handle device biometrics.",
+    tags: [
+      "Flutter",
+      "Dart",
+      "Django",
+      "Django REST Framework",
+      "Python",
+      "Face Recognition",
+      "Google ML Kit",
+      "Cryptography"
+    ],
+    features: [
+      "Built face sign-in that turns photos into 128-point face encodings and matches against several saved angles, so other people's faces are rejected.",
+      "Added an on-device blink check with Google ML Kit that runs in a few seconds and blocks printed photos, with no long gesture sequence.",
+      "Implemented fingerprint login the way banking apps do: the phone's secure hardware creates a key pair, signs a single-use server challenge after a fingerprint scan, and the server verifies the signature.",
+      "Invalidated fingerprint keys automatically when fingerprints on the phone change, so a newly added finger can't unlock the account.",
+      "Kept users signed in with signed 30-day session tokens in secure storage, re-locking the app with the phone's fingerprint or PIN after a minute in the background.",
+      "Designed a clean, warm UI with light and dark themes, a home screen, sign-in history, and settings to update your face or turn fingerprint on and off.",
+      "Covered the face, fingerprint and session flows with 22 Django tests and added Flutter widget tests for the login screen."
+    ],
+    githubLink: "https://github.com/priyanshu230704/Biometric-Unlock",
+  },
+  {
     title: "ChitChat (Personal Project)",
     summary: "Real-time chat app with secure login and a clean, minimal interface.",
     highlights: ["Live messaging over WebSockets (Django Channels)", "JWT authentication and session handling", "REST APIs for users and conversations"],
