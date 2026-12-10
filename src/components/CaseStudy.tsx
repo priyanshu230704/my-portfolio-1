@@ -69,8 +69,8 @@ const CaseStudy = () => {
           <div className={styles.visual}>
             <div className={styles.frame}>
               <Image
-                src="/invoice-gen-case-study.png"
-                alt="InvoiceGen app screens"
+                src="/invoicegen-app-and-pdf.png"
+                alt="InvoiceGen form on a phone next to the GST invoice PDF it generates, filled with sample data"
                 width={600}
                 height={600}
                 className={styles.image}
